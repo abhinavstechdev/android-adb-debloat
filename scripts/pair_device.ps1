@@ -2,7 +2,7 @@
 .SYNOPSIS
     Pairs and connects an Android device over Wireless Debugging (Android 11+).
 .EXAMPLE
-    .\scripts\pair_device.ps1 -PairingPort 38241 -PairingCode 123456 -ConnectPort 44143
+    .\scripts\pair_device.ps1 -IP 192.0.2.10 -PairingPort 38241 -PairingCode 123456 -ConnectPort 44143
 #>
 
 param(
@@ -12,9 +12,11 @@ param(
     [Parameter(Mandatory=$true)]
     [string]$PairingCode,
 
-    [string]$IP = "10.29.145.16",
+    [Parameter(Mandatory=$true)]
+    [string]$IP,
 
-    [string]$ConnectPort = "44143"
+    [Parameter(Mandatory=$true)]
+    [string]$ConnectPort
 )
 
 $adb = "C:\platform-tools\adb.exe"

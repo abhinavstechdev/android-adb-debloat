@@ -58,10 +58,8 @@ function Save-Audit {
     $inventory.All | Sort-Object | Set-Content -Encoding UTF8 (Join-Path $folder 'all-packages.txt')
     $inventory.ThirdParty | Sort-Object | Set-Content -Encoding UTF8 (Join-Path $folder 'third-party-packages.txt')
     $inventory.Disabled | Sort-Object | Set-Content -Encoding UTF8 (Join-Path $folder 'disabled-packages.txt')
-    Invoke-Adb -Arguments @('shell','pm','list','packages','-f') | Set-Content -Encoding UTF8 (Join-Path $folder 'packages-with-paths.txt')
-    Invoke-Adb -Arguments @('shell','dumpsys','package') | Set-Content -Encoding UTF8 (Join-Path $folder 'package-dump.txt')
     Write-Host "Audit saved to: $folder" -ForegroundColor Green
-    Write-Host 'Audit files contain device and package metadata; review before sharing.'
+    Write-Host 'Audit files contain device and package metadata. Redact before sharing; do not commit raw audits.'
 }
 
 # Critical pattern guardrail: protect core telephony, UI, system navigators, storage provider, and security center

@@ -1,0 +1,7 @@
+# Device audit output can contain identifiers and installed-app details.
+/audit-*/
+/adb-audit-*/
+
+# Local Python bytecode.
+__pycache__/
+*.pyc

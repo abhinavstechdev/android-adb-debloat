@@ -1,6 +1,6 @@
-# Android ADB Debloat & Gaming Performance Toolkit
+# Android ADB Debloat Toolkit
 
-A safety-first ADB package review and gaming optimization toolkit supporting **Vivo & iQOO smartphones** (Funtouch OS & OriginOS) as well as **Nothing Phone** (Nothing OS / Android 14–16).
+A safety-first ADB package review toolkit supporting **Vivo & iQOO smartphones** (Funtouch OS & OriginOS) as well as **Nothing Phone** (Nothing OS / Android 14–16).
 
 **Inspect → Identify → Assess → Confirm → Change One Package → Verify → Restore if Needed.**
 
@@ -36,6 +36,8 @@ A safety-first ADB package review and gaming optimization toolkit supporting **V
 5. Use **Option 7 (Inspect package)** and **Option 8 (Search packages)** to evaluate candidate apps.
 6. Prefer **Option 3 (Disable package)** over uninstalling. Disabling is 100% reversible and avoids package database corruption.
 
+Audit snapshots are written locally to `adb-audit-*` folders, which Git ignores. They can reveal installed apps and device details. Review and redact them before sharing; do not commit raw device dumps.
+
 ---
 
 ## Safety Status — Read Before Use
@@ -48,8 +50,6 @@ A safety-first ADB package review and gaming optimization toolkit supporting **V
 
 ## Documentation Index
 
-- [Comprehensive Gaming & High Refresh Rate Optimization Guide](docs/gaming-optimization.md)
-- [Gaming Settings & Tools Evaluation Matrix (Helpful vs. Harmful)](docs/gaming-settings-and-tools-audit.md)
 - [Complete Device Application Inventory (applist.md)](applist.md)
 - [Safe Package Evaluation & Removal Guide](docs/safe-removal.md)
 - [Recovery & Troubleshooting Guide](docs/recovery.md)
@@ -66,26 +66,10 @@ A safety-first ADB package review and gaming optimization toolkit supporting **V
 To easily pair and connect any Android 11+ device over Wi-Fi without USB:
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File scripts/pair_device.ps1 -PairingPort <Port> -PairingCode <Code>
+powershell -ExecutionPolicy Bypass -File scripts/pair_device.ps1 -IP <Device-IP> -PairingPort <Port> -PairingCode <Code> -ConnectPort <Port>
 ```
 
 ---
-
-## Gaming & Performance Optimization Tool
-
-To apply all 10 deep gaming optimizations (120Hz lock, DisplayManager unclamp, Game Driver, Game Manager 120 FPS target, AOT machine compilation, power whitelist, touch & ping stabilization for Free Fire India, BGMI, COD Mobile):
-
-```powershell
-powershell -ExecutionPolicy Bypass -File scripts/optimize_gaming.ps1
-```
-
-To revert to stock defaults:
-```powershell
-powershell -ExecutionPolicy Bypass -File scripts/optimize_gaming.ps1 -Reset
-```
-
----
-
 
 ## Project Principles
 

@@ -17,6 +17,8 @@ Open a GitHub issue with a clear description and reproducible steps. Include the
 
 If a report contains private or security-sensitive information, do not publish those details in a public issue. Remove secrets from logs before sharing them.
 
+Local `adb-audit-*` snapshots may reveal installed apps and device metadata. Keep raw snapshots out of the repository, redact them before sharing, and do not publish full `getprop` or `settings list` dumps. Git ignores new audit folders, but that does not make their contents safe to share elsewhere.
+
 ## Safety stance
 
 - A package list from one device is not automatically valid for another.
